@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analia — Personal Profile</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif Elegan) & Plus Jakarta Sans (Clean Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F5',
+                        blush: '#F3DFD8',
+                        peach: '#EBBFB3',
+                        lavender: '#C3B1D8',
+                        lavenderDark: '#9D88B8',
+                        charcoal: '#2D2A32',
+                        muted: '#6E6A75',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Soft UI Gradients & Shapes sesuai inspirasi desain */
+        body {
+            background-color: #FAF7F5;
+            color: #2D2A32;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #FDFBFA 0%, #F7ECE8 55%, #E7DDF2 100%);
+        }
+
+        .arch-frame {
+            border-radius: 200px 200px 24px 24px;
+        }
+
+        .soft-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 35px -10px rgba(157, 136, 184, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .soft-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(157, 136, 184, 0.22);
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .badge-spin {
+            animation: spin-slow 18s linear infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-lavender/30">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-cream/80 backdrop-blur-md border-b border-black/5">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 font-serif text-xl font-semibold tracking-tight text-charcoal">
+                <span class="text-lavenderDark text-lg">✦</span> Analia
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+                <a href="#home" class="text-charcoal hover:text-lavenderDark transition">Home</a>
+                <a href="#tentang" class="hover:text-lavenderDark transition">Tentang</a>
+                <a href="#pendidikan" class="hover:text-lavenderDark transition">Pendidikan</a>
+                <a href="#hobi" class="hover:text-lavenderDark transition">Hobi & Aktivitas</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <a href="#kontak" class="bg-lavender hover:bg-lavenderDark text-white text-xs md:text-sm font-medium px-5 py-2.5 rounded-full transition shadow-sm flex items-center gap-2">
+                Mari Terhubung <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="max-w-6xl mx-auto px-6 pt-8 pb-16">
+        <div class="hero-gradient rounded-[2.5rem] p-8 md:p-14 lg:p-16 shadow-sm border border-white relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolom Kiri: Teks Perkenalan -->
+                <div class="lg:col-span-7 space-y-6">
+                    <p class="text-xs font-semibold tracking-[0.2em] uppercase text-lavenderDark">
+                        Mahasiswi Kewirausahaan • Lombok Timur, NTB
+                    </p>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.15] font-semibold text-charcoal">
+                        Halo, Saya <span class="italic font-normal text-lavenderDark">Analia</span>
+                    </h1>
+                    
+                    <p class="text-muted text-base md:text-lg leading-relaxed max-w-xl">
+                        Biasa dipanggil <strong class="text-charcoal font-medium">Ana</strong>. Saat ini menempuh pendidikan semester 5 pada Jurusan Kewirausahaan, Fakultas Ekonomi dan Bisnis Islam, Universitas Islam Negeri Mataram.
+                    </p>
+
+                    <!-- Tombol Aksi -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#kontak" class="bg-lavender hover:bg-lavenderDark text-white text-sm font-medium px-7 py-3.5 rounded-full transition shadow-sm flex items-center gap-2">
+                            Hubungi Saya <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#tentang" class="bg-white/80 hover:bg-white text-charcoal text-sm font-medium px-7 py-3.5 rounded-full border border-black/10 transition">
+                            Profil Lengkap
+                        </a>
+                    </div>
+
+                    <!-- Highlight Ringkas -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-black/5 max-w-md">
+                        <div>
+                            <p class="font-serif text-2xl md:text-3xl font-semibold text-charcoal">Sem. 5</p>
+                            <p class="text-xs text-muted mt-1">Kewirausahaan</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl md:text-3xl font-semibold text-charcoal">HMPS</p>
+                            <p class="text-xs text-muted mt-1">Aktif Organisasi</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl md:text-3xl font-semibold text-charcoal">NTB</p>
+                            <p class="text-xs text-muted mt-1">Lombok Timur</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Frame Foto Bentuk Arch -->
+                <div class="lg:col-span-5 flex justify-center relative">
+                    <div class="relative w-72 sm:w-80 h-96 sm:h-[420px]">
+                        <!-- Bingkai Arch -->
+                        <div class="w-full h-full arch-frame overflow-hidden border-4 border-white shadow-xl bg-blush">
+                            <!-- Ganti link src di bawah ini dengan nama file fotomu di GitHub (contoh: src="foto-ana.jpg") -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" 
+                                alt="Foto Profil Analia" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+
+                        <!-- Circular Stamp Badge (Mirip referensi gambar) -->
+                        <div class="absolute -bottom-5 -right-4 w-24 h-24 bg-white rounded-full shadow-md flex items-center justify-center p-2 border border-blush">
+                            <svg class="w-full h-full badge-spin" viewBox="0 0 100 100">
+                                <defs>
+                                    <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                                </defs>
+                                <text fill="#6E6A75" font-size="9.2" font-weight="600" letter-spacing="2.2">
+                                    <textPath href="#circlePath">
+                                        ANALIA • UIN MATARAM •
+                                    </textPath>
+                                </text>
+                            </svg>
+                            <span class="absolute text-lavenderDark text-sm">✦</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Tentang Saya & Biodata -->
+    <section id="tentang" class="max-w-6xl mx-auto px-6 py-14">
+        <div class="soft-card rounded-[2.5rem] p-8 md:p-14">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <p class="text-xs font-semibold tracking-[0.2em] uppercase text-lavenderDark mb-2">Biodata Diri</p>
+                    <h2 class="font-serif text-3xl md:text-4xl font-semibold text-charcoal">
+                        Mengenal <span class="italic font-normal">Lebih Dekat</span>
+                    </h2>
+                </div>
+                <p class="text-sm text-muted max-w-md">
+                    Seorang mahasiswi asal Lombok Timur yang antusias belajar dunia bisnis, organisasi kampus, serta menikmati hal-hal kreatif di waktu luang.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-cream/80 rounded-3xl p-6 border border-black/5">
+                    <div class="w-10 h-10 rounded-2xl bg-blush flex items-center justify-center text-charcoal mb-4">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <p class="text-xs text-muted uppercase tracking-wider">Nama Lengkap</p>
+                    <p class="font-serif text-lg font-semibold mt-1">Analia (Ana)</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-cream/80 rounded-3xl p-6 border border-black/5">
+                    <div class="w-10 h-10 rounded-2xl bg-lavender/30 flex items-center justify-center text-charcoal mb-4">
+                        <i class="fa-regular fa-calendar"></i>
+                    </div>
+                    <p class="text-xs text-muted uppercase tracking-wider">Tempat, Tanggal Lahir</p>
+                    <p class="font-serif text-lg font-semibold mt-1">Mampe, 15 September 2006</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-cream/80 rounded-3xl p-6 border border-black/5">
+                    <div class="w-10 h-10 rounded-2xl bg-blush flex items-center justify-center text-charcoal mb-4">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <p class="text-xs text-muted uppercase tracking-wider">Asal Daerah</p>
+                    <p class="font-serif text-lg font-semibold mt-1">Lombok Timur, NTB</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-cream/80 rounded-3xl p-6 border border-black/5">
+                    <div class="w-10 h-10 rounded-2xl bg-lavender/30 flex items-center justify-center text-charcoal mb-4">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <p class="text-xs text-muted uppercase tracking-wider">Program Studi</p>
+                    <p class="font-serif text-lg font-semibold mt-1">Kewirausahaan (FEBI)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Riwayat Pendidikan -->
+    <section id="pendidikan" class="max-w-6xl mx-auto px-6 py-10">
+        <div class="mb-10">
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-lavenderDark mb-2">Perjalanan Akademik</p>
+            <h2 class="font-serif text-3xl md:text-4xl font-semibold text-charcoal">
+                Riwayat <span class="italic font-normal">Pendidikan</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- MI -->
+            <div class="soft-card rounded-3xl p-7 flex flex-col justify-between">
+                <div>
+                    <span class="inline-block text-xs font-medium px-3 py-1 rounded-full bg-blush/70 text-charcoal mb-4">Pendidikan Dasar</span>
+                    <h3 class="font-serif text-xl font-semibold text-charcoal">MI NW Wakan</h3>
+                    <p class="text-sm text-muted mt-2">Madrasah Ibtidaiyah Nahdlatul Wathan Wakan</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-black/5 text-xs text-lavenderDark font-medium">
+                    Lombok Timur, NTB
+                </div>
+            </div>
+
+            <!-- MTs -->
+            <div class="soft-card rounded-3xl p-7 flex flex-col justify-between">
+                <div>
+                    <span class="inline-block text-xs font-medium px-3 py-1 rounded-full bg-lavender/30 text-charcoal mb-4">Menengah Pertama</span>
+                    <h3 class="font-serif text-xl font-semibold text-charcoal">MTs NW Wakan</h3>
+                    <p class="text-sm text-muted mt-2">Madrasah Tsanawiyah Nahdlatul Wathan Wakan</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-black/5 text-xs text-lavenderDark font-medium">
+                    Lombok Timur, NTB
+                </div>
+            </div>
+
+            <!-- MA -->
+            <div class="soft-card rounded-3xl p-7 flex flex-col justify-between">
+                <div>
+                    <span class="inline-block text-xs font-medium px-3 py-1 rounded-full bg-blush/70 text-charcoal mb-4">Menengah Atas</span>
+                    <h3 class="font-serif text-xl font-semibold text-charcoal">MA NWDI Wakan</h3>
+                    <p class="text-sm text-muted mt-2">Madrasah Aliyah Nahdlatul Wathan Diniyah Islamiyah Wakan</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-black/5 text-xs text-lavenderDark font-medium">
+                    Lombok Timur, NTB
+                </div>
+            </div>
+
+            <!-- Universitas -->
+            <div class="soft-card rounded-3xl p-7 flex flex-col justify-between border-2 border-lavender/50">
+                <div>
+                    <span class="inline-block text-xs font-medium px-3 py-1 rounded-full bg-lavender text-white mb-4">Saat Ini • Semester 5</span>
+                    <h3 class="font-serif text-xl font-semibold text-charcoal">UIN Mataram</h3>
+                    <p class="text-sm text-muted mt-2">S1 Kewirausahaan — Fakultas Ekonomi dan Bisnis Islam</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-black/5 text-xs text-lavenderDark font-medium">
+                    Mataram, NTB
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Hobi & Organisasi -->
+    <section id="hobi" class="max-w-6xl mx-auto px-6 py-14">
+        <div class="mb-10">
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-lavenderDark mb-2">Minat & Kegiatan</p>
+            <h2 class="font-serif text-3xl md:text-4xl font-semibold text-charcoal">
+                Hobi & <span class="italic font-normal">Aktivitas Kampus</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Aktivitas HMPS -->
+            <div class="soft-card rounded-3xl p-7">
+                <div class="w-12 h-12 rounded-2xl bg-lavender/30 flex items-center justify-center text-lavenderDark text-lg mb-5">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-charcoal">Organisasi HMPS</h3>
+                <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Aktif berkontribusi dalam Himpunan Mahasiswa Program Studi Kewirausahaan di kampus.
+                </p>
+            </div>
+
+            <!-- Traveling -->
+            <div class="soft-card rounded-3xl p-7">
+                <div class="w-12 h-12 rounded-2xl bg-blush flex items-center justify-center text-charcoal text-lg mb-5">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-charcoal">Traveling</h3>
+                <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Menjelajahi tempat-tempat baru dan menikmati keindahan alam di Pulau Lombok maupun sekitarnya.
+                </p>
+            </div>
+
+            <!-- Baca Novel -->
+            <div class="soft-card rounded-3xl p-7">
+                <div class="w-12 h-12 rounded-2xl bg-lavender/30 flex items-center justify-center text-lavenderDark text-lg mb-5">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-charcoal">Baca Novel</h3>
+                <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Menikmati waktu santai dengan membaca berbagai kisah fiksi inspiratif dan memperluas imajinasi.
+                </p>
+            </div>
+
+            <!-- Dengar Musik -->
+            <div class="soft-card rounded-3xl p-7">
+                <div class="w-12 h-12 rounded-2xl bg-blush flex items-center justify-center text-charcoal text-lg mb-5">
+                    <i class="fa-solid fa-headphones"></i>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-charcoal">Dengar Musik</h3>
+                <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Mendengarkan musik sebagai teman belajar, beraktivitas, maupun menenangkan pikiran.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Kontak & Media Sosial -->
+    <section id="kontak" class="max-w-6xl mx-auto px-6 pt-6 pb-20">
+        <div class="hero-gradient rounded-[2.5rem] p-8 md:p-14 border border-white text-center">
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-lavenderDark mb-3">Mari Berteman</p>
+            <h2 class="font-serif text-3xl md:text-5xl font-semibold text-charcoal max-w-xl mx-auto leading-tight">
+                Terhubung dengan <span class="italic font-normal text-lavenderDark">Analia</span>
+            </h2>
+            <p class="text-muted text-sm md:text-base mt-4 max-w-lg mx-auto">
+                Jangan ragu untuk menyapa, berdiskusi seputar kewirausahaan, atau terhubung melalui media sosial di bawah ini.
+            </p>
+
+            <!-- Tombol Sosial Media -->
+            <div class="flex flex-wrap justify-center gap-4 mt-8">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/6281917085479" target="_blank" rel="noopener noreferrer" 
+                   class="bg-white hover:bg-lavender hover:text-white text-charcoal px-6 py-3.5 rounded-full shadow-sm border border-black/5 transition flex items-center gap-3 text-sm font-medium">
+                    <i class="fa-brands fa-whatsapp text-lg text-green-600"></i>
+                    <span>0819-1708-5479</span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com/analia.2710" target="_blank" rel="noopener noreferrer" 
+                   class="bg-white hover:bg-lavender hover:text-white text-charcoal px-6 py-3.5 rounded-full shadow-sm border border-black/5 transition flex items-center gap-3 text-sm font-medium">
+                    <i class="fa-brands fa-instagram text-lg text-pink-600"></i>
+                    <span>@analia.2710</span>
+                </a>
+
+                <!-- TikTok -->
+                <a href="https://tiktok.com/@analia" target="_blank" rel="noopener noreferrer" 
+                   class="bg-white hover:bg-lavender hover:text-white text-charcoal px-6 py-3.5 rounded-full shadow-sm border border-black/5 transition flex items-center gap-3 text-sm font-medium">
+                    <i class="fa-brands fa-tiktok text-lg text-charcoal"></i>
+                    <span>@analia</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-black/5 py-8 text-center text-xs text-muted">
+        <p>© 2026 <strong class="text-charcoal font-medium">Analia</strong> — Mahasiswi Kewirausahaan UIN Mataram.</p>
+    </footer>
+
+</body>
+</html>
